@@ -1,0 +1,11 @@
+[Unit]
+Description=System Monitor Screen Time Tracker
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/sysmon-tracker
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=default.target

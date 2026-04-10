@@ -1,0 +1,9 @@
+{
+  "name": "System Monitor Helper",
+  "description": "Exposes active window class via DBus for the System Monitor app",
+  "uuid": "sysmon-helper@antigravity.ai",
+  "shell-version": [
+    "45", "46", "47", "48", "49"
+  ],
+  "url": "https://github.com/atlurihemanth1414-sudo/system-moniter-"
+}
