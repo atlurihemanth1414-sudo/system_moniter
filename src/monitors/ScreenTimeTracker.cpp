@@ -253,7 +253,7 @@ std::string ScreenTimeTracker::getFocusedAppName() {
     static std::chrono::steady_clock::time_point lastHeuristicTime;
     
     auto now = std::chrono::steady_clock::now();
-    bool shouldScan = std::chrono::duration_cast<std::chrono::seconds>(now - lastHeuristicTime).count() >= 5;
+    bool shouldScan = std::chrono::duration_cast<std::chrono::seconds>(now - lastHeuristicTime).count() >= 2;
 
     if (!shouldScan) return cachedHeuristicApp;
 

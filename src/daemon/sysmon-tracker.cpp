@@ -407,7 +407,7 @@ int main() {
         if (app == lastApp) {
             accumSeconds += elapsed;
             // Flush every 10 seconds to keep DB relatively current
-            if (accumSeconds >= 10) {
+            if (accumSeconds >= 2) {
                 recordTime(db, app, today, accumSeconds);
                 accumSeconds = 0;
             }
