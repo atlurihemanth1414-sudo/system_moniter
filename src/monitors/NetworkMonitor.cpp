@@ -8,8 +8,10 @@ uint64_t NetworkMonitor::nowMs() {
         std::chrono::steady_clock::now().time_since_epoch()).count();
 }
 
+NetworkMonitor::NetworkMonitor(const std::string& netDevPath) : procPath(netDevPath) {}
+
 void NetworkMonitor::read() {
-    std::ifstream f("/proc/net/dev");
+    std::ifstream f(procPath);
     if (!f.is_open()) return;
 
     ifaces.clear();

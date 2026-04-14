@@ -2,6 +2,8 @@
 #include <fstream>
 #include <sstream>
 
+CpuMonitor::CpuMonitor(const std::string& statPath) : procPath(statPath) {}
+
 CpuMonitor::CpuTimes CpuMonitor::parseLine(const std::string &line) {
     CpuTimes t;
     std::istringstream ss(line);
@@ -12,7 +14,7 @@ CpuMonitor::CpuTimes CpuMonitor::parseLine(const std::string &line) {
 }
 
 void CpuMonitor::read() {
-    std::ifstream f("/proc/stat");
+    std::ifstream f(procPath);
     if (!f.is_open()) return;
 
     std::string line;

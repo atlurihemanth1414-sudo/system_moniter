@@ -18,7 +18,7 @@ uint64_t EnergyMonitor::nowUs() {
 // ─── CPU Detection ──────────────────────────────────────────────
 
 void EnergyMonitor::detectCpu() {
-    std::ifstream f("/proc/cpuinfo");
+    std::ifstream f(procRoot + "/cpuinfo");
     if (!f.is_open()) return;
 
     std::string line;
@@ -56,9 +56,9 @@ void EnergyMonitor::initRapl() {
     //             or same intel-rapl path on some AMD systems
 
     std::vector<std::string> paths = {
-        "/sys/class/powercap/intel-rapl:0",
-        "/sys/class/powercap/amd-rapl:0",
-        "/sys/class/powercap/intel-rapl/intel-rapl:0"
+        sysRoot + "/class/powercap/intel-rapl:0",
+        sysRoot + "/class/powercap/amd-rapl:0",
+        sysRoot + "/class/powercap/intel-rapl/intel-rapl:0"
     };
 
     for (const auto &p : paths) {
@@ -86,7 +86,7 @@ void EnergyMonitor::initAmdEnergy() {
     if (raplAvailable) return; // Already have RAPL
 
     try {
-        for (auto &entry : fs::directory_iterator("/sys/class/hwmon")) {
+        for (auto &entry : fs::directory_iterator(sysRoot + "/class/hwmon")) {
             std::string namePath = entry.path().string() + "/name";
             std::ifstream nf(namePath);
             if (nf.is_open()) {
@@ -189,7 +189,7 @@ void EnergyMonitor::readRaplPower() {
 
 void EnergyMonitor::readBattery() {
     batteryPresent = false;
-    std::string base = "/sys/class/power_supply/";
+    std::string base = sysRoot + "/class/power_supply/";
 
     try {
         for (auto &entry : fs::directory_iterator(base)) {
@@ -250,7 +250,7 @@ int EnergyMonitor::estimatedMinutesRemaining() const {
 // ─── Per-App Energy Attribution ─────────────────────────────────
 
 uint64_t EnergyMonitor::readTotalCpuTime() {
-    std::ifstream f("/proc/stat");
+    std::ifstream f(procRoot + "/stat");
     if (!f.is_open()) return 0;
     std::string line;
     std::getline(f, line);
@@ -295,14 +295,14 @@ void EnergyMonitor::computePerAppEnergy() {
     if (prevTotalCpu == 0) {
         prevTotalCpu = totalCpuNow;
         // First pass: collect baselines
-        DIR *dir = opendir("/proc");
+        DIR *dir = opendir(procRoot.c_str());
         if (!dir) return;
         struct dirent *ent;
         while ((ent = readdir(dir))) {
             int pid;
             try { pid = std::stoi(ent->d_name); } catch (...) { continue; }
 
-            std::ifstream sf(std::string("/proc/") + ent->d_name + "/stat");
+            std::ifstream sf(std::string(procRoot + "/") + ent->d_name + "/stat");
             if (!sf.is_open()) continue;
             std::string line;
             std::getline(sf, line);
@@ -344,14 +344,14 @@ void EnergyMonitor::computePerAppEnergy() {
     std::unordered_map<std::string, double> appCpuShare;
     std::unordered_map<int, PidCpuSnap> newSnap;
 
-    DIR *dir = opendir("/proc");
+    DIR *dir = opendir(procRoot.c_str());
     if (!dir) return;
     struct dirent *ent;
     while ((ent = readdir(dir))) {
         int pid;
         try { pid = std::stoi(ent->d_name); } catch (...) { continue; }
 
-        std::ifstream sf(std::string("/proc/") + ent->d_name + "/stat");
+        std::ifstream sf(std::string(procRoot + "/") + ent->d_name + "/stat");
         if (!sf.is_open()) continue;
         std::string line;
         std::getline(sf, line);
@@ -432,7 +432,8 @@ std::vector<EnergyMonitor::AppEnergy> EnergyMonitor::perAppEnergy() const {
 
 // ─── Constructor & Main Read ────────────────────────────────────
 
-EnergyMonitor::EnergyMonitor() {
+EnergyMonitor::EnergyMonitor(const std::string& pRoot, const std::string& sRoot) 
+    : procRoot(pRoot), sysRoot(sRoot) {
     detectCpu();
     initRapl();
     if (!raplAvailable) initAmdEnergy();

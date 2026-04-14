@@ -6,7 +6,7 @@
 
 class NetworkMonitor {
 public:
-    NetworkMonitor() = default;
+    explicit NetworkMonitor(const std::string& netDevPath = "/proc/net/dev");
 
     void read();
 
@@ -29,4 +29,5 @@ private:
     uint64_t totalRx = 0, totalTx = 0;
     double rxRate = 0.0, txRate = 0.0;
     uint64_t nowMs();
+    std::string procPath;
 };

@@ -9,6 +9,9 @@ uint64_t DiskMonitor::nowMs() {
         std::chrono::steady_clock::now().time_since_epoch()).count();
 }
 
+DiskMonitor::DiskMonitor(const std::string& mountsP, const std::string& diskstatsP) 
+    : mountsPath(mountsP), diskstatsPath(diskstatsP) {}
+
 void DiskMonitor::read() {
     readFilesystems();
     readIO();
@@ -16,7 +19,7 @@ void DiskMonitor::read() {
 
 void DiskMonitor::readFilesystems() {
     diskList.clear();
-    std::ifstream f("/proc/mounts");
+    std::ifstream f(mountsPath);
     if (!f.is_open()) return;
 
     std::string line;
@@ -48,7 +51,7 @@ void DiskMonitor::readFilesystems() {
 
 void DiskMonitor::readIO() {
     // Read from /proc/diskstats
-    std::ifstream f("/proc/diskstats");
+    std::ifstream f(diskstatsPath);
     if (!f.is_open()) return;
 
     uint64_t totalRead = 0, totalWrite = 0;

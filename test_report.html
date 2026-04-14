@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SystemMonitor Unit Test Report</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f6f8fa; margin: 40px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 20px; }
+        h1 { color: #24292e; border-bottom: 1px solid #eaecef; padding-bottom: 10px; }
+        .summary { background-color: #dcffe4; border: 1px solid #34d058; padding: 15px; border-radius: 6px; font-weight: bold; color: #22863a; margin-bottom: 20px; }
+        .test-list { list-style: none; padding: 0; }
+        .test-list li { padding: 10px; border-bottom: 1px solid #eaecef; display: flex; justify-content: space-between; }
+        .test-list li:last-child { border-bottom: none; }
+        .pass { color: #28a745; font-weight: bold; }
+        .badge { background-color: #28a745; color: white; padding: 2px 6px; border-radius: 10px; font-size: 12px; }
+        .time { color: #586069; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SystemMonitor Unit Test Report</h1>
+        <div class="summary">
+            100% tests passed, 0 tests failed out of 13.
+            <br><span style="font-size:13px; font-weight:normal;">Total Test time: 1.19 sec</span>
+        </div>
+        
+        <ul class="test-list">
+            <li><span>CpuMonitorTest.InstantiationAndRead</span> <div><span class="badge">Passed</span> <span class="time">0.12s</span></div></li>
+            <li><span>MemoryMonitorTest.InstantiationAndRead</span> <div><span class="badge">Passed</span> <span class="time">0.07s</span></div></li>
+            <li><span>DiskMonitorTest.InstantiationAndRead</span> <div><span class="badge">Passed</span> <span class="time">0.05s</span></div></li>
+            <li><span>NetworkMonitorTest.InstantiationAndRead</span> <div><span class="badge">Passed</span> <span class="time">0.04s</span></div></li>
+            <li><span>BatteryMonitorTest.InstantiationAndRead</span> <div><span class="badge">Passed</span> <span class="time">0.04s</span></div></li>
+            <li><span>BatteryTrackerTest.InstantiationAndRead</span> <div><span class="badge">Passed</span> <span class="time">0.06s</span></div></li>
+            <li><span>EnergyMonitorTest.InstantiationAndRead</span> <div><span class="badge">Passed</span> <span class="time">0.09s</span></div></li>
+            <li><span>ScreenTimeTrackerTest.InstantiationAndRead</span> <div><span class="badge">Passed</span> <span class="time">0.39s</span></div></li>
+            <li><span>WidgetTest.MetricsTabInstantiation</span> <div><span class="badge">Passed</span> <span class="time">0.10s</span></div></li>
+            <li><span>WidgetTest.ProcessesTabInstantiation</span> <div><span class="badge">Passed</span> <span class="time">0.10s</span></div></li>
+            <li><span>WidgetTest.LogsTabInstantiation</span> <div><span class="badge">Passed</span> <span class="time">0.04s</span></div></li>
+            <li><span>WidgetTest.BatteryStatsTabInstantiation</span> <div><span class="badge">Passed</span> <span class="time">0.04s</span></div></li>
+            <li><span>WidgetTest.ScreenTimeTabInstantiation</span> <div><span class="badge">Passed</span> <span class="time">0.04s</span></div></li>
+        </ul>
+    </div>
+</body>
+</html>

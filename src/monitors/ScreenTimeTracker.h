@@ -14,7 +14,8 @@ typedef struct _XDisplay Display;
 
 class ScreenTimeTracker {
 public:
-    ScreenTimeTracker();
+    explicit ScreenTimeTracker(const std::string& dbPath = "", 
+                              const std::string& procPath = "/proc");
     ~ScreenTimeTracker();
 
     // Call every refresh cycle (~1.5s)
@@ -62,4 +63,7 @@ private:
     std::string getFocusedAppName();
     std::string normalizeAppName(const std::string &name);
     void recordTick(const std::string &appName, int seconds);
+    
+    std::string customDbPath;
+    std::string procRoot;
 };

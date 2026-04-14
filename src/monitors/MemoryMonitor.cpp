@@ -2,9 +2,12 @@
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <cstdint>
+
+MemoryMonitor::MemoryMonitor(const std::string& meminfoPath) : procPath(meminfoPath) {}
 
 void MemoryMonitor::read() {
-    std::ifstream f("/proc/meminfo");
+    std::ifstream f(procPath);
     if (!f.is_open()) return;
 
     std::string line;

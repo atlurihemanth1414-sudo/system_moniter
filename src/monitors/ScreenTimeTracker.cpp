@@ -30,7 +30,8 @@
 //   ScreenSaverDisabled (3) — no screen saver installed            ← TRACK
 // ---------------------------------------------------------------------------
 
-ScreenTimeTracker::ScreenTimeTracker() {
+ScreenTimeTracker::ScreenTimeTracker(const std::string& dbP, const std::string& pRoot) 
+    : customDbPath(dbP), procRoot(pRoot) {
     initDb();
     lastTickTime = std::chrono::steady_clock::now();
 }
@@ -40,13 +41,18 @@ ScreenTimeTracker::~ScreenTimeTracker() {
 }
 
 void ScreenTimeTracker::initDb() {
-    // Use same path as daemon: ~/.local/share/SystemMonitor/sysmon.db
-    QString home = QDir::homePath();
-    QString dataDir = home + "/.local/share/SystemMonitor";
-    QDir().mkpath(dataDir);
-    QString dbPath = dataDir + "/sysmon.db";
+    QString dbPath;
+    if (customDbPath.empty()) {
+        // Use same path as daemon: ~/.local/share/SystemMonitor/sysmon.db
+        QString home = QDir::homePath();
+        QString dataDir = home + "/.local/share/SystemMonitor";
+        QDir().mkpath(dataDir);
+        dbPath = dataDir + "/sysmon.db";
+    } else {
+        dbPath = QString::fromStdString(customDbPath);
+    }
 
-    db = QSqlDatabase::addDatabase("QSQLITE", "screen_time_tracker");
+    db = QSqlDatabase::addDatabase("QSQLITE", "screen_time_tracker_" + QString::number(reinterpret_cast<quintptr>(this)));
     db.setDatabaseName(dbPath);
     db.open();
 
@@ -268,7 +274,7 @@ std::string ScreenTimeTracker::getFocusedAppName() {
             int pid = atoi(buf);
             if (pid <= 100) continue;
 
-            std::string statFile = "/proc/" + std::to_string(pid) + "/stat";
+            std::string statFile = procRoot + "/" + std::to_string(pid) + "/stat";
             std::ifstream s(statFile);
             if (!s.is_open()) continue;
             std::string tmp;
@@ -291,7 +297,7 @@ std::string ScreenTimeTracker::getFocusedAppName() {
 
     lastHeuristicTime = now;
     if (winnerPid > 0 && maxDelta > 0) {
-        std::string commFile = "/proc/" + std::to_string(winnerPid) + "/comm";
+        std::string commFile = procRoot + "/" + std::to_string(winnerPid) + "/comm";
         std::ifstream c(commFile);
         std::string name;
         if (std::getline(c, name) && !name.empty()) {

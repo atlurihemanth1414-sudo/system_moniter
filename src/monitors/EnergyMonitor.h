@@ -7,7 +7,7 @@
 
 class EnergyMonitor {
 public:
-    EnergyMonitor();
+    explicit EnergyMonitor(const std::string& procPath = "/proc", const std::string& sysPath = "/sys");
 
     // Call every refresh cycle
     void read();
@@ -106,5 +106,8 @@ private:
     void readBattery();
 
     // Timing
+    // Overrides for testing
+    std::string sysRoot;
+    std::string procRoot;
     uint64_t nowUs();
 };

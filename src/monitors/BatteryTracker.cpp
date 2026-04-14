@@ -13,10 +13,11 @@
 
 namespace fs = std::filesystem;
 
-BatteryTracker::BatteryTracker() {
+BatteryTracker::BatteryTracker(const std::string& dbP, const std::string& pRoot, const std::string& sRoot) 
+    : customDbPath(dbP), procRoot(pRoot), sysRoot(sRoot) {
     initDb();
     // Check if battery exists
-    batteryPresent = fs::exists("/sys/class/power_supply/BAT0");
+    batteryPresent = fs::exists(sysRoot + "/class/power_supply/BAT0");
 }
 
 BatteryTracker::~BatteryTracker() {
@@ -24,11 +25,16 @@ BatteryTracker::~BatteryTracker() {
 }
 
 void BatteryTracker::initDb() {
-    QString dataDir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-    QDir().mkpath(dataDir);
-    QString dbPath = dataDir + "/sysmon.db";
+    QString dbPath;
+    if (customDbPath.empty()) {
+        QString dataDir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+        QDir().mkpath(dataDir);
+        dbPath = dataDir + "/sysmon.db";
+    } else {
+        dbPath = QString::fromStdString(customDbPath);
+    }
 
-    db = QSqlDatabase::addDatabase("QSQLITE", "battery_tracker");
+    db = QSqlDatabase::addDatabase("QSQLITE", "battery_tracker_" + QString::number(reinterpret_cast<quintptr>(this)));
     db.setDatabaseName(dbPath);
     db.open();
 
@@ -46,15 +52,15 @@ void BatteryTracker::initDb() {
 
 double BatteryTracker::readSystemPowerW() {
     // Try power_now (microwatts)
-    std::ifstream f("/sys/class/power_supply/BAT0/power_now");
+    std::ifstream f(sysRoot + "/class/power_supply/BAT0/power_now");
     if (f.is_open()) {
         uint64_t uW;
         f >> uW;
         return uW / 1000000.0;
     }
     // Fallback: voltage * current
-    std::ifstream vf("/sys/class/power_supply/BAT0/voltage_now");
-    std::ifstream cf("/sys/class/power_supply/BAT0/current_now");
+    std::ifstream vf(sysRoot + "/class/power_supply/BAT0/voltage_now");
+    std::ifstream cf(sysRoot + "/class/power_supply/BAT0/current_now");
     if (vf.is_open() && cf.is_open()) {
         uint64_t uV, uA;
         vf >> uV; cf >> uA;
@@ -64,7 +70,7 @@ double BatteryTracker::readSystemPowerW() {
 }
 
 uint64_t BatteryTracker::readTotalCpuTime() {
-    std::ifstream f("/proc/stat");
+    std::ifstream f(procRoot + "/stat");
     if (!f.is_open()) return 0;
     std::string line;
     std::getline(f, line);
@@ -116,7 +122,7 @@ void BatteryTracker::tick() {
         prevTotalCpu = totalCpuNow;
 
         // Scan all PIDs for baseline
-        for (auto &entry : fs::directory_iterator("/proc")) {
+        for (auto &entry : fs::directory_iterator(procRoot)) {
             std::string fname = entry.path().filename().string();
             int pid;
             try { pid = std::stoi(fname); } catch (...) { continue; }
@@ -153,7 +159,7 @@ void BatteryTracker::tick() {
     std::unordered_map<std::string, double> appCpuShare; // app -> fraction of total CPU
     std::unordered_map<int, PidCpuData> newPidData;
 
-    for (auto &entry : fs::directory_iterator("/proc")) {
+    for (auto &entry : fs::directory_iterator(procRoot)) {
         std::string fname = entry.path().filename().string();
         int pid;
         try { pid = std::stoi(fname); } catch (...) { continue; }

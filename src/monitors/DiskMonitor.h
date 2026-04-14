@@ -6,7 +6,8 @@
 
 class DiskMonitor {
 public:
-    DiskMonitor() = default;
+    explicit DiskMonitor(const std::string& mountsPath = "/proc/mounts", 
+                        const std::string& diskstatsPath = "/proc/diskstats");
 
     void read();
 
@@ -40,4 +41,6 @@ private:
     void readFilesystems();
     void readIO();
     uint64_t nowMs();
+    std::string mountsPath;
+    std::string diskstatsPath;
 };

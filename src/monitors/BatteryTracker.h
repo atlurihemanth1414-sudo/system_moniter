@@ -8,7 +8,9 @@
 
 class BatteryTracker {
 public:
-    BatteryTracker();
+    explicit BatteryTracker(const std::string& dbPath = "", 
+                           const std::string& procPath = "/proc", 
+                           const std::string& sysPath = "/sys");
     ~BatteryTracker();
 
     // Call every refresh cycle
@@ -56,6 +58,10 @@ private:
     double readSystemPowerW();
     uint64_t readTotalCpuTime();
 
-    // Group PIDs by app name (e.g. all brave PIDs -> "brave")
     std::string normalizeAppName(const std::string &comm);
+    // Group PIDs by app name (e.g. all brave PIDs -> "brave")
+    // Paths for testing
+    std::string customDbPath;
+    std::string procRoot;
+    std::string sysRoot;
 };

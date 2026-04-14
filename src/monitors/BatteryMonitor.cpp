@@ -5,9 +5,11 @@
 
 namespace fs = std::filesystem;
 
+BatteryMonitor::BatteryMonitor(const std::string& path) : sysPath(path) {}
+
 void BatteryMonitor::read() {
     batteryPresent = false;
-    std::string basePath = "/sys/class/power_supply/";
+    std::string basePath = sysPath;
 
     try {
         for (auto &entry : fs::directory_iterator(basePath)) {

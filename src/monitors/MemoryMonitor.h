@@ -1,10 +1,11 @@
 #pragma once
 
 #include <cstdint>
+#include <string>
 
 class MemoryMonitor {
 public:
-    MemoryMonitor() = default;
+    explicit MemoryMonitor(const std::string& meminfoPath = "/proc/meminfo");
 
     void read();
 
@@ -22,4 +23,5 @@ private:
     uint64_t available = 0;
     uint64_t swapTotal = 0;
     uint64_t swapFree = 0;
+    std::string procPath;
 };

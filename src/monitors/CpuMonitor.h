@@ -6,7 +6,7 @@
 
 class CpuMonitor {
 public:
-    CpuMonitor() = default;
+    explicit CpuMonitor(const std::string& statPath = "/proc/stat");
 
     // Read /proc/stat and compute usage since last read
     void read();
@@ -35,4 +35,5 @@ private:
 
     double overall = 0.0;
     std::vector<double> coreUsage;
+    std::string procPath;
 };

@@ -1,0 +1,32 @@
+Internal ctest changing into directory: /home/ubuntu/Documents/system_moniter-main/build
+Test project /home/ubuntu/Documents/system_moniter-main/build
+      Start  1: CpuMonitorTest.InstantiationAndRead
+ 1/13 Test  #1: CpuMonitorTest.InstantiationAndRead ..........   Passed    0.12 sec
+      Start  2: MemoryMonitorTest.InstantiationAndRead
+ 2/13 Test  #2: MemoryMonitorTest.InstantiationAndRead .......   Passed    0.07 sec
+      Start  3: DiskMonitorTest.InstantiationAndRead
+ 3/13 Test  #3: DiskMonitorTest.InstantiationAndRead .........   Passed    0.05 sec
+      Start  4: NetworkMonitorTest.InstantiationAndRead
+ 4/13 Test  #4: NetworkMonitorTest.InstantiationAndRead ......   Passed    0.04 sec
+      Start  5: BatteryMonitorTest.InstantiationAndRead
+ 5/13 Test  #5: BatteryMonitorTest.InstantiationAndRead ......   Passed    0.04 sec
+      Start  6: BatteryTrackerTest.InstantiationAndRead
+ 6/13 Test  #6: BatteryTrackerTest.InstantiationAndRead ......   Passed    0.06 sec
+      Start  7: EnergyMonitorTest.InstantiationAndRead
+ 7/13 Test  #7: EnergyMonitorTest.InstantiationAndRead .......   Passed    0.09 sec
+      Start  8: ScreenTimeTrackerTest.InstantiationAndRead
+ 8/13 Test  #8: ScreenTimeTrackerTest.InstantiationAndRead ...   Passed    0.39 sec
+      Start  9: WidgetTest.MetricsTabInstantiation
+ 9/13 Test  #9: WidgetTest.MetricsTabInstantiation ...........   Passed    0.10 sec
+      Start 10: WidgetTest.ProcessesTabInstantiation
+10/13 Test #10: WidgetTest.ProcessesTabInstantiation .........   Passed    0.10 sec
+      Start 11: WidgetTest.LogsTabInstantiation
+11/13 Test #11: WidgetTest.LogsTabInstantiation ..............   Passed    0.04 sec
+      Start 12: WidgetTest.BatteryStatsTabInstantiation
+12/13 Test #12: WidgetTest.BatteryStatsTabInstantiation ......   Passed    0.04 sec
+      Start 13: WidgetTest.ScreenTimeTabInstantiation
+13/13 Test #13: WidgetTest.ScreenTimeTabInstantiation ........   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) =   1.19 sec

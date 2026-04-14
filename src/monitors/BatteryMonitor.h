@@ -5,7 +5,7 @@
 
 class BatteryMonitor {
 public:
-    BatteryMonitor() = default;
+    explicit BatteryMonitor(const std::string& sysPath = "/sys/class/power_supply/");
 
     void read();
 
@@ -19,4 +19,5 @@ private:
     double level = 0.0;
     std::string chargeStatus = "Unknown";
     double powerDraw = 0.0;
+    std::string sysPath;
 };
